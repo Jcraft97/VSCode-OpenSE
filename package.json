@@ -1,0 +1,35 @@
+{
+  "name": "opense-launcher",
+  "displayName": "OpenSE Launcher",
+  "description": "Launch Space Engineers from the VS Code status bar and see whether it is running.",
+  "version": "0.0.1",
+  "publisher": "opense",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "opense.launchSpaceEngineers",
+        "title": "Launch Space Engineers"
+      }
+    ],
+    "configuration": {
+      "title": "OpenSE Launcher",
+      "properties": {
+        "spaceEngineers.executablePath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional full path to SpaceEngineers.exe. If empty or not found, the extension checks the default Steam install location before prompting."
+        }
+      }
+    }
+  }
+}
