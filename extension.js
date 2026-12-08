@@ -32,18 +32,22 @@ function activate(context) {
     if (process.platform !== 'win32') {
       statusBar.text = '$(warning) SE: Windows only';
       statusBar.tooltip = 'Space Engineers process detection is supported on Windows.';
+      statusBar.color = new vscode.ThemeColor('editorWarning.foreground');
       return;
     }
 
     if (isRunning) {
       statusBar.text = '$(circle-filled) SE: Running';
       statusBar.tooltip = 'Space Engineers is running. Click to check again.';
+      statusBar.color = new vscode.ThemeColor('charts.green');
     } else if (launchInProgress) {
       statusBar.text = '$(loading~spin) Launching SE...';
       statusBar.tooltip = 'Space Engineers is starting.';
+      statusBar.color = new vscode.ThemeColor('charts.yellow');
     } else {
       statusBar.text = '$(play) Launch SE';
       statusBar.tooltip = 'Launch Space Engineers.';
+      statusBar.color = new vscode.ThemeColor('charts.blue');
     }
   }
 
@@ -62,6 +66,7 @@ function activate(context) {
           if (error) {
             statusBar.text = '$(warning) SE status unavailable';
             statusBar.tooltip = 'Could not check whether Space Engineers is running. See the OpenSE Launcher output.';
+            statusBar.color = new vscode.ThemeColor('editorWarning.foreground');
             output.appendLine(`Process check failed: ${error.message}${stderr ? `; ${stderr.trim()}` : ''}`);
             resolve(undefined);
             return;
