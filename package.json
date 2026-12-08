@@ -2,7 +2,7 @@
   "name": "opense-launcher",
   "displayName": "OpenSE Launcher",
   "description": "Launch Space Engineers from the VS Code status bar and see whether it is running.",
-  "version": "1.1",
+  "version": "0.1.1",
   "publisher": "opense",
   "repository": {
     "type": "git",
