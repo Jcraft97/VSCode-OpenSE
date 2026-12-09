@@ -2,8 +2,11 @@ name: Package and release
 
 on:
   push:
-    tags:
-      - 'v*'
+    branches:
+      - main
+    paths:
+      - package.json
+      - .github/workflows/release.yml
 
 permissions:
   contents: write
@@ -14,16 +17,41 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
+      - name: Check whether the version changed
+        id: version
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ]; then
+            PREVIOUS_VERSION=""
+          else
+            PREVIOUS_VERSION=$(git show "$BEFORE_SHA:package.json" | node -e "let input=''; process.stdin.on('data', chunk => input += chunk).on('end', () => process.stdout.write(JSON.parse(input).version))")
+          fi
+
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if [ "$VERSION" = "$PREVIOUS_VERSION" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "package.json version is unchanged; skipping release."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Preparing release for version $VERSION."
+          fi
+
       - name: Package extension
+        if: steps.version.outputs.changed == 'true'
         run: npx --yes @vscode/vsce package
 
       - name: Publish GitHub Release
+        if: steps.version.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "${GITHUB_REF_NAME}" ./*.vsix --generate-notes
+        run: gh release create "v${{ steps.version.outputs.version }}" ./*.vsix --generate-notes --target "${GITHUB_SHA}"

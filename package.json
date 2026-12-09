@@ -2,8 +2,9 @@
   "name": "opense-launcher",
   "displayName": "OpenSE Launcher",
   "description": "Launch Space Engineers from the VS Code status bar and see whether it is running.",
-  "version": "0.1.1",
-  "publisher": "opense",
+  "version": "0.1.2",
+  "publisher": "Jcraft97",
+  "license":"GPL-3.0-only",
   "repository": {
     "type": "git",
     "url": "https://github.com/Jcraft97/VSCode-OpenSE.git"
@@ -11,13 +12,9 @@
   "engines": {
     "vscode": "^1.80.0"
   },
-  "categories": [
-    "Other"
-  ],
+  "categories": ["Other"],
   "main": "./extension.js",
-  "activationEvents": [
-    "onStartupFinished"
-  ],
+  "activationEvents": ["onStartupFinished"],
   "contributes": {
     "commands": [
       {
